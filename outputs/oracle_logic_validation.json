@@ -1,0 +1,9 @@
+{
+  "vw_cancel_by_month_rows": 52,
+  "vw_cancel_by_channel_rows": 26,
+  "vw_cancel_by_lead_rows": 6,
+  "vw_high_risk_profile_rows": 978,
+  "q1_window_query_rows": 26,
+  "q1_total_bookings_sum": 119390,
+  "q1_canceled_bookings_sum": 44224
+}
