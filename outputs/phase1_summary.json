@@ -1,0 +1,24 @@
+{
+  "primary_dashboard_dataset": "data/clean_with_dupes.csv",
+  "primary_dataset_rationale": "No booking_id exists in the raw PMS extract; identical rows often represent valid bulk/group/OTA bookings for the same arrival date and room type. Removing them drops 26.8% of records and lowers cancellation rate from 37.04% to 27.49%.",
+  "with_dupes": {
+    "rows": 119390,
+    "canceled_rows": 44224,
+    "cancellation_rate_pct": 37.0416,
+    "high_risk_rows": 27001,
+    "high_risk_cancel_rate_pct": 82.5303
+  },
+  "no_dupes": {
+    "rows": 87396,
+    "canceled_rows": 24025,
+    "cancellation_rate_pct": 27.4898,
+    "high_risk_rows": 10953,
+    "high_risk_cancel_rate_pct": 59.8831
+  },
+  "zero_night_breakdown": {
+    "total": 715,
+    "canceled": 35,
+    "no_show": 13,
+    "checked_out": 680
+  }
+}

@@ -1,0 +1,13 @@
+issue,column_scope,rows_affected,pct_of_raw,before_state,after_state,action_taken
+Missing children count,children,4,0.0034,4 nulls (float64),0 nulls (int64),Filled null children with 0 and cast to integer.
+Missing country ISO code,country,488,0.4087,488 nulls,0 nulls ('Unknown' assigned),Filled missing country values with 'Unknown' to retain rows.
+Meal coded as 'Undefined',meal,1169,0.9791,1169 rows with meal='Undefined',0 rows with 'Undefined' (mapped to 'SC'),Mapped 'Undefined' to 'SC' (no meal package) per dataset specification.
+Missing travel agent ID,agent,16340,13.6862,16340 nulls,0 nulls (0 sentinel + has_agent flag),Filled null agent with 0 (No Agent) and created has_agent indicator.
+Missing corporate company ID,company,112593,94.3069,112593 nulls,0 nulls (0 sentinel + has_company flag),Filled null company with 0 (No Company) and created has_company indicator.
+Zero-night stays (weekend + week nights == 0),"stays_in_weekend_nights, stays_in_week_nights",715,0.5989,715 rows with total_nights=0 (no flag),"715 rows retained with is_zero_night=1 (35 canceled, 13 No-Show)",Retained all zero-night stays and flagged via is_zero_night.
+Zero-guest bookings (adults + children + babies == 0),"adults, children, babies",180,0.1508,180 rows with total_guests=0,180 rows retained with is_zero_guest=1 (25 canceled),Retained zero-guest bookings and flagged via is_zero_guest.
+Negative ADR (< 0),adr,1,0.0008,1 row (min=-6.38),0 negative rows (new min=0.0; adr_raw preserved),Floored negative ADR to 0.0 and flagged is_adr_outlier=1.
+Extreme ADR (> 1000),adr,1,0.0008,"1 row (max=5400.0, mean=101.8311)","0 rows > 1000 (new max=510.0, mean=101.7866; adr_raw preserved)",Imputed ADR > 1000 using matching hotel/room/month median and flagged is_adr_outlier=1.
+Zero ADR (== 0),adr,1959,1.6408,1959 rows with adr=0,1959 rows retained with is_adr_zero=1,Retained zero-ADR rows (complementary/zero-night/promo) and flagged is_adr_zero=1.
+Undefined market_segment / distribution_channel,"market_segment, distribution_channel",5,0.0042,"market_segment Undefined=2, distribution_channel Undefined=5",Retained as 'Undefined' category,Retained 'Undefined' segment/channel rows without deletion.
+Exact duplicate rows (no booking ID in source),all 32 raw columns,31994,26.7979,119390 total rows (31994 exact duplicate rows),clean_with_dupes=119390 rows; clean_no_dupes=87396 rows,Exported both clean_with_dupes.csv (primary dashboard dataset) and clean_no_dupes.csv (sensitivity dataset).

@@ -1,0 +1,97 @@
+Dataset: data\hotel_booking.csv
+Shape: 119390 rows x 32 columns
+Exact duplicates (keep='first'): 31994
+
+=== hotel ===
+  City Hotel: 79330 (66.45%)
+  Resort Hotel: 40060 (33.55%)
+
+=== is_canceled ===
+  0: 75166 (62.96%)
+  1: 44224 (37.04%)
+
+=== arrival_date_year ===
+  2016: 56707 (47.50%)
+  2017: 40687 (34.08%)
+  2015: 21996 (18.42%)
+
+=== arrival_date_month ===
+  August: 13877 (11.62%)
+  July: 12661 (10.60%)
+  May: 11791 (9.88%)
+  October: 11160 (9.35%)
+  April: 11089 (9.29%)
+  June: 10939 (9.16%)
+  September: 10508 (8.80%)
+  March: 9794 (8.20%)
+  February: 8068 (6.76%)
+  November: 6794 (5.69%)
+  December: 6780 (5.68%)
+  January: 5929 (4.97%)
+
+=== meal ===
+  BB: 92310 (77.32%)
+  HB: 14463 (12.11%)
+  SC: 10650 (8.92%)
+  Undefined: 1169 (0.98%)
+  FB: 798 (0.67%)
+
+=== market_segment ===
+  Online TA: 56477 (47.30%)
+  Offline TA/TO: 24219 (20.29%)
+  Groups: 19811 (16.59%)
+  Direct: 12606 (10.56%)
+  Corporate: 5295 (4.44%)
+  Complementary: 743 (0.62%)
+  Aviation: 237 (0.20%)
+  Undefined: 2 (0.00%)
+
+=== distribution_channel ===
+  TA/TO: 97870 (81.98%)
+  Direct: 14645 (12.27%)
+  Corporate: 6677 (5.59%)
+  GDS: 193 (0.16%)
+  Undefined: 5 (0.00%)
+
+=== deposit_type ===
+  No Deposit: 104641 (87.65%)
+  Non Refund: 14587 (12.22%)
+  Refundable: 162 (0.14%)
+
+=== customer_type ===
+  Transient: 89613 (75.06%)
+  Transient-Party: 25124 (21.04%)
+  Contract: 4076 (3.41%)
+  Group: 577 (0.48%)
+
+=== reservation_status ===
+  Check-Out: 75166 (62.96%)
+  Canceled: 43017 (36.03%)
+  No-Show: 1207 (1.01%)
+
+=== is_repeated_guest ===
+  0: 115580 (96.81%)
+  1: 3810 (3.19%)
+
+=== Numeric Summary ===
+                                   count         mean         std      min      25%       50%     75%     max
+is_canceled                     119390.0     0.370416    0.482918     0.00     0.00     0.000     1.0     1.0
+lead_time                       119390.0   104.011416  106.863097     0.00    18.00    69.000   160.0   737.0
+arrival_date_year               119390.0  2016.156554    0.707476  2015.00  2016.00  2016.000  2017.0  2017.0
+arrival_date_week_number        119390.0    27.165173   13.605138     1.00    16.00    28.000    38.0    53.0
+arrival_date_day_of_month       119390.0    15.798241    8.780829     1.00     8.00    16.000    23.0    31.0
+stays_in_weekend_nights         119390.0     0.927599    0.998613     0.00     0.00     1.000     2.0    19.0
+stays_in_week_nights            119390.0     2.500302    1.908286     0.00     1.00     2.000     3.0    50.0
+adults                          119390.0     1.856403    0.579261     0.00     2.00     2.000     2.0    55.0
+children                        119386.0     0.103890    0.398561     0.00     0.00     0.000     0.0    10.0
+babies                          119390.0     0.007949    0.097436     0.00     0.00     0.000     0.0    10.0
+is_repeated_guest               119390.0     0.031912    0.175767     0.00     0.00     0.000     0.0     1.0
+previous_cancellations          119390.0     0.087118    0.844336     0.00     0.00     0.000     0.0    26.0
+previous_bookings_not_canceled  119390.0     0.137097    1.497437     0.00     0.00     0.000     0.0    72.0
+booking_changes                 119390.0     0.221124    0.652306     0.00     0.00     0.000     0.0    21.0
+agent                           103050.0    86.693382  110.774548     1.00     9.00    14.000   229.0   535.0
+company                           6797.0   189.266735  131.655015     6.00    62.00   179.000   270.0   543.0
+days_in_waiting_list            119390.0     2.321149   17.594721     0.00     0.00     0.000     0.0   391.0
+adr                             119390.0   101.831122   50.535790    -6.38    69.29    94.575   126.0  5400.0
+required_car_parking_spaces     119390.0     0.062518    0.245291     0.00     0.00     0.000     0.0     8.0
+total_of_special_requests       119390.0     0.571363    0.792798     0.00     0.00     0.000     1.0     5.0
