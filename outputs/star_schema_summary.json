@@ -1,0 +1,34 @@
+{
+  "dim_date": {
+    "rows": 793,
+    "columns": 14
+  },
+  "dim_hotel": {
+    "rows": 2,
+    "columns": 3
+  },
+  "dim_customer_type": {
+    "rows": 4,
+    "columns": 2
+  },
+  "dim_channel": {
+    "rows": 26,
+    "columns": 3
+  },
+  "dim_country": {
+    "rows": 178,
+    "columns": 3
+  },
+  "dim_room": {
+    "rows": 75,
+    "columns": 4
+  },
+  "dim_deposit_meal": {
+    "rows": 11,
+    "columns": 3
+  },
+  "fact_bookings": {
+    "rows": 119390,
+    "columns": 38
+  }
+}
