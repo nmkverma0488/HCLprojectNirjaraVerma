@@ -1,0 +1,6 @@
+pandas==3.1.0
+numpy==2.5.2
+matplotlib==3.11.2
+seaborn==0.13.2
+# Optional: install duckdb to run scripts/04_run_sql_verify.py against DuckDB instead of builtin sqlite3
+# duckdb>=1.0.0

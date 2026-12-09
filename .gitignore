@@ -1,0 +1,20 @@
+# Raw, cleaned, and star-schema CSVs (large generated/input data files)
+data/*.csv
+data/star/*.csv
+
+# Python environments & cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# Power BI temporary / local workspace files
+*.pbix~
+*.pbit~
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
