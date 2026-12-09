@@ -1,0 +1,5 @@
+customer_type,total_bookings,canceled_bookings,avg_adr,avg_lead_time,lost_revenue,cancel_rate_pct,share_of_bookings_pct
+Transient,89613,36514,106.95,93.3,14861147.13,40.7463,75.06
+Contract,4076,1262,87.55,142.97,354160.62,30.9617,3.41
+Transient-Party,25124,6389,86.08,137.04,1489284.35,25.4299,21.04
+Group,577,59,83.49,55.06,17325.19,10.2253,0.48
