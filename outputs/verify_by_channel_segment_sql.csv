@@ -1,0 +1,27 @@
+distribution_channel,market_segment,total_bookings,canceled_bookings,cancel_rate_pct,avg_adr,lost_revenue
+TA/TO,Online TA,56153,20686,36.8386,117.24,10212181.35
+TA/TO,Offline TA/TO,23946,8197,34.2312,86.86,2470810.72
+TA/TO,Groups,17111,11156,65.1978,80.77,2560507.61
+Direct,Direct,12276,1913,15.5833,115.93,987414.02
+Corporate,Corporate,4788,878,18.3375,67.82,160964.89
+Direct,Groups,1472,543,36.8886,75.24,147426.92
+Corporate,Groups,1228,398,32.4104,66.54,92609.45
+Direct,Complementary,576,70,12.1528,2.37,154.0
+TA/TO,Corporate,335,95,28.3582,91.14,32901.0
+TA/TO,Direct,237,10,4.2194,111.31,4645.0
+Corporate,Aviation,227,51,22.467,100.35,16483.0
+Corporate,Offline TA/TO,212,103,48.5849,111.78,13000.0
+Direct,Corporate,172,19,11.0465,69.85,2517.18
+GDS,Online TA,147,29,19.7279,121.27,10845.86
+Direct,Online TA,133,9,6.7669,100.98,2263.0
+Corporate,Direct,90,10,11.1111,61.37,1326.8
+Corporate,Complementary,89,20,22.4719,0.61,4.0
+TA/TO,Complementary,78,7,8.9744,9.32,111.99
+GDS,Offline TA/TO,45,8,17.7778,118.37,2143.6
+Corporate,Online TA,43,14,32.5581,102.67,1820.4
+Direct,Offline TA/TO,16,3,18.75,77.63,1084.0
+TA/TO,Aviation,10,1,10.0,95.5,95.0
+Undefined,Direct,2,1,50.0,62.35,24.0
+Undefined,Undefined,2,2,100.0,15.0,48.0
+GDS,Direct,1,0,0.0,114.0,0.0
+Undefined,Online TA,1,1,100.0,76.5,535.5
