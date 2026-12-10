@@ -3,7 +3,7 @@
 - **Dataset verified**: `data/clean_with_dupes.csv` (`119,390` rows)
 - **Pandas script**: `scripts/03_verify.py`
 - **SQL script**: `scripts/04_verify_sql.sql`
-- **SQL execution engine**: SQLite3 (Python builtin 3.50.4; DuckDB not installed)
+- **SQL execution engine**: SQLite3 (Python builtin 3.53.2; DuckDB not installed)
 
 ## Summary of Row-by-Row Checks
 

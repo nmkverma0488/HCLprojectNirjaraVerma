@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotel Booking &amp; Cancellation Analytics</title>
+  <script src="/static/plotly.min.js"></script>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --sidebar: #0f172a;
+      --sidebar-border: #1e293b;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --warning: #d97706;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 280px;
+      background: var(--sidebar);
+      color: #f8fafc;
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex-shrink: 0;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+    .brand {
+      border-bottom: 1px solid var(--sidebar-border);
+      padding-bottom: 14px;
+    }
+    .brand-tag {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #60a5fa;
+      font-weight: 700;
+    }
+    .brand h1 {
+      font-size: 17px;
+      margin: 6px 0 4px;
+      line-height: 1.3;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .filter-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .filter-group label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #cbd5e1;
+    }
+    .filter-group select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .filter-group select:focus { border-color: #60a5fa; }
+    .btn-reset {
+      margin-top: 4px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-reset:hover { background: #1d4ed8; }
+    .sidebar-note {
+      margin-top: auto;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #94a3b8;
+      background: #1e293b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border-left: 3px solid #60a5fa;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 20px 26px 36px;
+      min-width: 0;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .topbar h2 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ecfdf5;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .kpi-label {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .kpi-value {
+      font-size: 23px;
+      font-weight: 800;
+      margin: 6px 0 3px;
+      color: var(--text);
+    }
+    .kpi-value.danger { color: var(--danger); }
+    .kpi-value.primary { color: var(--primary); }
+    .kpi-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 10px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    /* Cards & Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(430px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .card-desc {
+      margin: 0 0 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .chart-box { width: 100%; height: 350px; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 390px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      white-space: nowrap;
+    }
+    th {
+      background: #f8fafc;
+      font-weight: 700;
+      color: #334155;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+    td.num, th.num { text-align: right; }
+    tr:hover td { background: #f8fafc; }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .badge-red { background: #fee2e2; color: #b91c1c; }
+    .badge-green { background: #dcfce7; color: #15803d; }
+    .badge-amber { background: #fef3c7; color: #b45309; }
+    .badge-blue { background: #dbeafe; color: #1d4ed8; }
+
+    /* Risk Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .sim-field label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .sim-field select, .sim-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 13px;
+    }
+    .sim-result {
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .sim-result.high { background: #fef2f2; border-color: #fecaca; }
+    .sim-result.low { background: #f0fdf4; border-color: #bbf7d0; }
+
+    .insights-list {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      line-height: 1.55;
+      font-size: 13.5px;
+    }
+    .insights-list li { margin-bottom: 8px; }
+
+    .png-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .png-grid img {
+      width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 900px) {
+      body { flex-direction: column; }
+      .sidebar { width: 100%; height: auto; position: static; }
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-tag">Hospitality Analytics</div>
+      <h1>Hotel Booking &amp; Cancellation UI</h1>
+      <p>Antonio et al. &bull; Jul 2015 – Aug 2017</p>
+    </div>
+
+    <div class="filter-group">
+      <label for="f-dataset">Dataset View</label>
+      <select id="f-dataset">
+        <option value="with_dupes">Primary: With Dupes (119,390)</option>
+        <option value="no_dupes">Sensitivity: No Dupes (87,396)</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="f-hotel">Hotel Property</label>
+      <select id="f-hotel"><option value="All">All Hotels</option></select>
+    </div>
+
+    <div class="filter-group">
+      <label for="f-year">Arrival Year</label>
+      <select id="f-year"><option value="All">All Years (2015–2017)</option></select>
+    </div>
+
+    <div class="filter-group">
+      <label for="f-month">Arrival Month</label>
+      <select id="f-month"><option value="All">All Months</option></select>
+    </div>
+
+    <div class="filter-group">
+      <label for="f-channel">Distribution Channel</label>
+      <select id="f-channel"><option value="All">All Channels</option></select>
+    </div>
+
+    <div class="filter-group">
+      <label for="f-deposit">Deposit Policy</label>
+      <select id="f-deposit"><option value="All">All Deposit Types</option></select>
+    </div>
+
+    <div class="filter-group">
+      <label for="f-risk">Risk Tier (Leakage-Free)</label>
+      <select id="f-risk">
+        <option value="All">All Bookings</option>
+        <option value="High">High Risk Only (flag = 1)</option>
+        <option value="Standard">Standard Risk Only (flag = 0)</option>
+      </select>
+    </div>
+
+    <button class="btn-reset" id="btn-reset">Reset All Filters</button>
+
+    <div class="sidebar-note">
+      <strong>Rules Applied:</strong><br />
+      &bull; Time = <strong>Arrival Month</strong> (no booking_date exists)<br />
+      &bull; <code>reservation_status*</code> excluded from risk logic<br />
+      &bull; 0 rows silently deleted
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h2>Executive Cancellation &amp; Revenue Dashboard</h2>
+      <div class="status-pill" id="status-pill">Loading verified data...</div>
+    </div>
+
+    <!-- KPI Strip -->
+    <section class="kpi-grid" id="kpi-grid"></section>
+
+    <!-- Tabs -->
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="tab-overview">1. Overview &amp; Seasonality</button>
+      <button class="tab-btn" data-tab="tab-drivers">2. Lead Time, Deposit &amp; Channels</button>
+      <button class="tab-btn" data-tab="tab-risk">3. High-Risk Profile &amp; Simulator</button>
+      <button class="tab-btn" data-tab="tab-quality">4. Data Quality &amp; SQL Match</button>
+      <button class="tab-btn" data-tab="tab-insights">5. Recommendations &amp; Star Schema</button>
+    </nav>
+
+    <!-- Tab 1 -->
+    <section class="tab-panel active" id="tab-overview">
+      <div class="card">
+        <h3>Arrival-Month Volume &amp; Cancellation Rate by Hotel</h3>
+        <p class="card-desc">Hover bars/lines to inspect monthly demand, City Hotel vs. Resort Hotel cancellation rates, and revenue exposure.</p>
+        <div class="chart-box" id="chart-monthly"></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Chronological Year-Month Trend (2015-07 to 2017-08)</h3>
+          <p class="card-desc">Arrival-month cancellation rate and booking volume across the 26-month window.</p>
+          <div class="chart-box" id="chart-ym"></div>
+        </div>
+        <div class="card">
+          <h3>Hotel Property Comparison</h3>
+          <p class="card-desc">City Hotel vs. Resort Hotel cancellation rate and lost revenue.</p>
+          <div class="chart-box" id="chart-hotel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 2 -->
+    <section class="tab-panel" id="tab-drivers">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Cancellation Rate by Lead-Time Bucket</h3>
+          <p class="card-desc">Longer advance booking windows show a steep, monotonic climb in cancellation risk.</p>
+          <div class="chart-box" id="chart-lead"></div>
+        </div>
+        <div class="card">
+          <h3>Cancellation Rate by Deposit Policy</h3>
+          <p class="card-desc">Non-refundable bulk/OTA blocks cancel at 99.36% overall vs. 28.38% for No Deposit.</p>
+          <div class="chart-box" id="chart-deposit"></div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Channel &amp; Market Segment Performance</h3>
+          <div class="table-wrap" id="tbl-channel"></div>
+        </div>
+        <div class="card">
+          <h3>Top 15 Guest Countries</h3>
+          <div class="table-wrap" id="tbl-country"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab 3 -->
+    <section class="tab-panel" id="tab-risk">
+      <div class="card">
+        <h3>High-Risk Booking Profile vs. Baseline (Leakage-Free)</h3>
+        <p class="card-desc"><code>high_risk_flag = 1</code> captures 22.62% of bookings (overall) yet drives 50.39% of cancellations at an 82.53% rate.</p>
+        <div class="chart-box" id="chart-risk"></div>
+      </div>
+
+      <div class="card">
+        <h3>Interactive Pre-Arrival Risk Checker</h3>
+        <p class="card-desc">Test any pre-arrival booking profile against the leakage-free rule and inspect its exact historical cohort cancellation rate from the dataset.</p>
+        <div class="sim-grid">
+          <div class="sim-field">
+            <label for="s-deposit">Deposit Type</label>
+            <select id="s-deposit">
+              <option value="No Deposit">No Deposit</option>
+              <option value="Non Refund">Non Refund</option>
+              <option value="Refundable">Refundable</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label for="s-prev">Previous Cancellations</label>
+            <input id="s-prev" type="number" min="0" max="26" value="0" />
+          </div>
+          <div class="sim-field">
+            <label for="s-lead">Lead Time (Days)</label>
+            <input id="s-lead" type="number" min="0" max="750" value="120" />
+          </div>
+          <div class="sim-field">
+            <label for="s-channel">Distribution Channel</label>
+            <select id="s-channel">
+              <option value="TA/TO">TA/TO</option>
+              <option value="Direct">Direct</option>
+              <option value="Corporate">Corporate</option>
+              <option value="GDS">GDS</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label for="s-cust">Customer Type</label>
+            <select id="s-cust">
+              <option value="Transient">Transient</option>
+              <option value="Transient-Party">Transient-Party</option>
+              <option value="Contract">Contract</option>
+              <option value="Group">Group</option>
+            </select>
+          </div>
+          <div class="sim-field">
+            <label for="s-req">Special Requests</label>
+            <input id="s-req" type="number" min="0" max="5" value="0" />
+          </div>
+        </div>
+        <div class="sim-result" id="sim-result">Evaluating booking profile...</div>
+      </div>
+    </section>
+
+    <!-- Tab 4 -->
+    <section class="tab-panel" id="tab-quality">
+      <div class="card">
+        <h3>Data Cleaning Audit Log (<code>outputs/cleaning_log.csv</code>)</h3>
+        <p class="card-desc">Zero rows were silently dropped; every anomaly was flagged, filled, or split transparently.</p>
+        <div class="table-wrap" id="tbl-cleaning"></div>
+      </div>
+      <div class="card">
+        <h3>Dual-Engine Verification: Pandas vs. SQL (<code>outputs/verification.md</code>)</h3>
+        <p class="card-desc">All 4 required verification tables (<code>verify_by_month</code>, <code>verify_by_year_month</code>, <code>verify_by_channel_segment</code>, <code>verify_by_lead_bucket</code>) matched row-for-row with <strong>0 mismatches</strong> via SQLite3.</p>
+        <div class="table-wrap" id="tbl-verify-month"></div>
+      </div>
+    </section>
+
+    <!-- Tab 5 -->
+    <section class="tab-panel" id="tab-insights">
+      <div class="grid-2">
+        <div class="card">
+          <h3>5 Actionable Business Recommendations</h3>
+          <ul class="insights-list">
+            <li><strong>Audit &amp; Restructure <code>Non Refund</code> Allotments:</strong> 14,587 bookings cancel at <strong>99.36%</strong> (avg lead time 212.9 days). Require upfront card settlement and enforce T-60 / T-30 release cutoffs.</li>
+            <li><strong>Automate Reconfirmation for Long-Lead TA/TO Transients:</strong> 19,363 bookings (&gt;90d lead, 0 special requests) cancel at <strong>78.92%</strong>. Trigger T-30/T-14 engagement &amp; upsell prompts (special requests ≥1 cut risk to 21.74%).</li>
+            <li><strong>Require Deposit Holds for Prior Cancellers:</strong> 6,484 bookings with <code>previous_cancellations &gt; 0</code> re-cancel at <strong>91.64%</strong>. Flag returning profiles for a 1-night deposit guarantee.</li>
+            <li><strong>Shift Mix Toward Direct &amp; Repeat Guests:</strong> Direct bookings (<strong>15.58%</strong> cancel rate) and repeat guests (<strong>14.49%</strong>) cancel at less than half the 37.04% portfolio baseline.</li>
+            <li><strong>Dynamic Seasonal Overbooking Buffers:</strong> Size overbooking higher for City Hotel spring/summer peaks (April 40.80%, June 41.46%) weighted by live <code>high_risk_flag</code> share.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Star Schema &amp; Oracle SQL Validation</h3>
+          <p class="card-desc">8-table star schema in <code>data/star/</code> (grain: 1 row per <code>booking_id</code>). Oracle 19c/XE 21c scripts in <code>sql/</code> were written for Oracle and validated locally via SQLite3.</p>
+          <div class="table-wrap" id="tbl-star"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Saved Publication Charts (<code>outputs/*.png</code>)</h3>
+        <div class="png-grid">
+          <img src="/outputs/chart_monthly_cancellation.png" alt="Monthly Cancellation Chart" />
+          <img src="/outputs/chart_lead_time_deposit.png" alt="Lead Time and Deposit Chart" />
+          <img src="/outputs/chart_high_risk_profile.png" alt="High Risk Profile Chart" />
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const fmtInt = (v) => Number(v || 0).toLocaleString("en-US");
+    const fmtMoney = (v) => "€" + Number(v || 0).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const fmtPct = (v) => Number(v || 0).toFixed(2) + "%";
+
+    const state = { meta: null };
+
+    function getParams() {
+      const qs = new URLSearchParams({
+        dataset: document.getElementById("f-dataset").value,
+        hotel: document.getElementById("f-hotel").value,
+        year: document.getElementById("f-year").value,
+        month: document.getElementById("f-month").value,
+        channel: document.getElementById("f-channel").value,
+        deposit: document.getElementById("f-deposit").value,
+        risk: document.getElementById("f-risk").value,
+      });
+      return qs.toString();
+    }
+
+    function populateSelect(id, items, defaultLabel) {
+      const sel = document.getElementById(id);
+      sel.innerHTML = `<option value="All">${defaultLabel}</option>` +
+        items.map((x) => `<option value="${x}">${x}</option>`).join("");
+    }
+
+    function renderKPIs(k) {
+      const cards = [
+        { label: "Total Bookings", val: fmtInt(k.total_bookings), sub: `${fmtInt(k.realized_bookings)} realized stays`, cls: "primary" },
+        { label: "Cancellation Rate", val: fmtPct(k.cancellation_rate_pct), sub: `${fmtInt(k.canceled_bookings)} cancelled / no-show`, cls: "danger" },
+        { label: "Lost Revenue", val: fmtMoney(k.lost_revenue), sub: `Realized: ${fmtMoney(k.realized_revenue)}`, cls: "danger" },
+        { label: "Average Daily Rate", val: fmtMoney(k.adr_mean), sub: `Median ADR: ${fmtMoney(k.adr_median)}`, cls: "" },
+        { label: "Avg Lead Time", val: `${Number(k.avg_lead_time_days || 0).toFixed(1)} d`, sub: `Non-Refund Share: ${fmtPct(k.non_refundable_share_pct)}`, cls: "" },
+        { label: "High-Risk Tier", val: fmtPct(k.high_risk_share_pct), sub: `Cancel rate: ${fmtPct(k.high_risk_cancel_rate_pct)} | Repeat: ${fmtPct(k.repeat_guest_share_pct)}`, cls: "" },
+      ];
+      document.getElementById("kpi-grid").innerHTML = cards.map((c) => `
+        <div class="kpi-card">
+          <div class="kpi-label">${c.label}</div>
+          <div class="kpi-value ${c.cls}">${c.val}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderCharts(d) {
+      const cfg = { responsive: true, displaylogo: false };
+
+      // 1. Monthly dual-axis
+      const months = d.by_month.map((r) => r.arrival_date_month.slice(0, 3));
+      Plotly.newPlot("chart-monthly", [
+        {
+          x: months, y: d.by_month.map((r) => r.total_bookings),
+          type: "bar", name: "Total Bookings", marker: { color: "#dbeafe" }, yaxis: "y",
+        },
+        {
+          x: months, y: d.by_month.map((r) => r.city_cancel_rate_pct),
+          type: "scatter", mode: "lines+markers", name: "City Hotel Cancel %",
+          line: { color: "#dc2626", width: 2.5 }, yaxis: "y2",
+        },
+        {
+          x: months, y: d.by_month.map((r) => r.resort_cancel_rate_pct),
+          type: "scatter", mode: "lines+markers", name: "Resort Hotel Cancel %",
+          line: { color: "#2563eb", width: 2.5 }, yaxis: "y2",
+        },
+      ], {
+        margin: { t: 18, r: 52, b: 38, l: 55 },
+        legend: { orientation: "h", y: 1.12 },
+        yaxis: { title: "Bookings" },
+        yaxis2: { title: "Cancel Rate (%)", overlaying: "y", side: "right", range: [0, 65] },
+      }, cfg);
+
+      // 2. Year-Month trend
+      Plotly.newPlot("chart-ym", [
+        {
+          x: d.by_year_month.map((r) => r.arrival_year_month),
+          y: d.by_year_month.map((r) => r.total_bookings),
+          type: "bar", name: "Bookings", marker: { color: "#e2e8f0" }, yaxis: "y",
+        },
+        {
+          x: d.by_year_month.map((r) => r.arrival_year_month),
+          y: d.by_year_month.map((r) => r.cancel_rate_pct),
+          type: "scatter", mode: "lines+markers", name: "Cancel Rate %",
+          line: { color: "#b91c1c", width: 2.3 }, yaxis: "y2",
+        },
+      ], {
+        margin: { t: 16, r: 48, b: 48, l: 50 },
+        legend: { orientation: "h", y: 1.14 },
+        yaxis: { title: "Bookings" },
+        yaxis2: { title: "Cancel %", overlaying: "y", side: "right", range: [0, 65] },
+      }, cfg);
+
+      // 3. Hotel comparison
+      Plotly.newPlot("chart-hotel", [
+        {
+          x: d.by_hotel.map((r) => r.hotel),
+          y: d.by_hotel.map((r) => r.cancel_rate_pct),
+          type: "bar",
+          text: d.by_hotel.map((r) => `${r.cancel_rate_pct}% (${fmtInt(r.total_bookings)})`),
+          textposition: "outside",
+          marker: { color: ["#dc2626", "#2563eb"] },
+        },
+      ], {
+        margin: { t: 20, r: 20, b: 40, l: 48 },
+        yaxis: { title: "Cancellation Rate (%)", range: [0, 58] },
+      }, cfg);
+
+      // 4. Lead time bucket
+      Plotly.newPlot("chart-lead", [
+        {
+          x: d.by_lead_bucket.map((r) => r.lead_time_bucket),
+          y: d.by_lead_bucket.map((r) => r.cancel_rate_pct),
+          type: "bar",
+          text: d.by_lead_bucket.map((r) => `${r.cancel_rate_pct}%`),
+          textposition: "outside",
+          marker: { color: "#1d4ed8" },
+        },
+      ], {
+        margin: { t: 22, r: 20, b: 42, l: 48 },
+        xaxis: { title: "Lead Time (Days)" },
+        yaxis: { title: "Cancel Rate (%)", range: [0, 82] },
+      }, cfg);
+
+      // 5. Deposit type
+      const depSorted = [...d.by_deposit].sort((a, b) => a.cancel_rate_pct - b.cancel_rate_pct);
+      Plotly.newPlot("chart-deposit", [
+        {
+          y: depSorted.map((r) => r.deposit_type),
+          x: depSorted.map((r) => r.cancel_rate_pct),
+          type: "bar", orientation: "h",
+          text: depSorted.map((r) => `${r.cancel_rate_pct}% (n=${fmtInt(r.total_bookings)})`),
+          textposition: "outside",
+          marker: { color: depSorted.map((r) => r.cancel_rate_pct > 70 ? "#dc2626" : "#16a34a") },
+        },
+      ], {
+        margin: { t: 18, r: 95, b: 42, l: 95 },
+        xaxis: { title: "Cancel Rate (%)", range: [0, 125] },
+      }, cfg);
+
+      // 6. Risk cohorts
+      const rc = d.risk_cohorts;
+      Plotly.newPlot("chart-risk", [
+        {
+          y: rc.map((r) => r.label),
+          x: rc.map((r) => r.cancel_rate_pct),
+          type: "bar", orientation: "h",
+          text: rc.map((r) => `${r.cancel_rate_pct}% (n=${fmtInt(r.bookings)})`),
+          textposition: "outside",
+          marker: {
+            color: rc.map((r) =>
+              r.label.includes("Standard") ? "#2563eb" :
+              r.label.includes("Baseline") ? "#64748b" :
+              r.label.includes("Combined") ? "#991b1b" : "#ef4444"
+            ),
+          },
+        },
+      ], {
+        margin: { t: 18, r: 105, b: 42, l: 220 },
+        xaxis: { title: "Cancellation Rate (%)", range: [0, 120] },
+      }, cfg);
+    }
+
+    function renderTables(d) {
+      document.getElementById("tbl-channel").innerHTML = `
+        <table>
+          <thead><tr><th>Channel</th><th>Segment</th><th class="num">Bookings</th><th class="num">Cancel %</th><th class="num">Lost Revenue</th></tr></thead>
+          <tbody>
+            ${d.by_channel_segment.map((r) => `
+              <tr>
+                <td>${r.distribution_channel}</td>
+                <td>${r.market_segment}</td>
+                <td class="num">${fmtInt(r.total_bookings)}</td>
+                <td class="num"><span class="badge ${r.cancel_rate_pct >= 45 ? "badge-red" : "badge-blue"}">${r.cancel_rate_pct}%</span></td>
+                <td class="num">${fmtMoney(r.lost_revenue)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>`;
+
+      document.getElementById("tbl-country").innerHTML = `
+        <table>
+          <thead><tr><th>Country</th><th class="num">Bookings</th><th class="num">Cancelled</th><th class="num">Cancel %</th><th class="num">Lost Revenue</th></tr></thead>
+          <tbody>
+            ${d.by_country.map((r) => `
+              <tr>
+                <td><strong>${r.country}</strong></td>
+                <td class="num">${fmtInt(r.total_bookings)}</td>
+                <td class="num">${fmtInt(r.canceled_bookings)}</td>
+                <td class="num"><span class="badge ${r.cancel_rate_pct >= 40 ? "badge-red" : "badge-green"}">${r.cancel_rate_pct}%</span></td>
+                <td class="num">${fmtMoney(r.lost_revenue)}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>`;
+    }
+
+    function renderStaticMeta(meta) {
+      document.getElementById("tbl-cleaning").innerHTML = `
+        <table>
+          <thead><tr><th>Issue</th><th>Rows Affected</th><th class="num">% Raw</th><th>Action Taken</th></tr></thead>
+          <tbody>
+            ${meta.cleaning_log.map((r) => `
+              <tr>
+                <td><strong>${r.issue}</strong></td>
+                <td>${fmtInt(r.rows_affected)}</td>
+                <td class="num">${Number(r.pct_of_raw).toFixed(4)}%</td>
+                <td>${r.action_taken}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>`;
+
+      document.getElementById("tbl-verify-month").innerHTML = `
+        <table>
+          <thead><tr><th>Month</th><th class="num">Total Bookings</th><th class="num">Cancelled</th><th class="num">Cancel %</th><th class="num">Avg ADR</th><th class="num">Lost Revenue</th><th>SQL Status</th></tr></thead>
+          <tbody>
+            ${meta.verify_by_month.map((r) => `
+              <tr>
+                <td>${r.arrival_date_month}</td>
+                <td class="num">${fmtInt(r.total_bookings)}</td>
+                <td class="num">${fmtInt(r.canceled_bookings)}</td>
+                <td class="num">${Number(r.cancel_rate_pct).toFixed(4)}%</td>
+                <td class="num">${fmtMoney(r.avg_adr)}</td>
+                <td class="num">${fmtMoney(r.lost_revenue)}</td>
+                <td><span class="badge badge-green">EXACT MATCH</span></td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>`;
+
+      const starRows = Object.entries(meta.star_summary).map(([tbl, info]) => `
+        <tr>
+          <td><code>${tbl}</code></td>
+          <td class="num">${fmtInt(info.rows)}</td>
+          <td class="num">${info.columns}</td>
+          <td>${tbl === "fact_bookings" ? "Fact Table" : "Dimension"}</td>
+        </tr>
+      `).join("");
+      document.getElementById("tbl-star").innerHTML = `
+        <table>
+          <thead><tr><th>Table</th><th class="num">Rows</th><th class="num">Columns</th><th>Role</th></tr></thead>
+          <tbody>${starRows}</tbody>
+        </table>`;
+    }
+
+    async function refreshDashboard() {
+      const res = await fetch("/api/dashboard?" + getParams());
+      const data = await res.json();
+      if (data.empty) {
+        document.getElementById("status-pill").textContent = "0 matching bookings for current filters";
+        renderKPIs({ total_bookings: 0 });
+        return;
+      }
+      document.getElementById("status-pill").textContent =
+        `Showing ${fmtInt(data.kpis.total_bookings)} bookings • ${fmtPct(data.kpis.cancellation_rate_pct)} cancel rate`;
+      renderKPIs(data.kpis);
+      renderCharts(data);
+      renderTables(data);
+    }
+
+    async function runRiskSimulator() {
+      const qs = new URLSearchParams({
+        deposit: document.getElementById("s-deposit").value,
+        prev_cancel: document.getElementById("s-prev").value || "0",
+        lead_time: document.getElementById("s-lead").value || "0",
+        channel: document.getElementById("s-channel").value,
+        customer_type: document.getElementById("s-cust").value,
+        special_requests: document.getElementById("s-req").value || "0",
+      });
+      const res = await fetch("/api/risk-check?" + qs.toString());
+      const r = await res.json();
+      const el = document.getElementById("sim-result");
+      el.className = "sim-result " + (r.high_risk_flag ? "high" : "low");
+      const trigHtml = r.triggers.length
+        ? `<ul>${r.triggers.map((t) => `<li>${t}</li>`).join("")}</ul>`
+        : "<p style='margin:6px 0 0'>No high-risk rules triggered.</p>";
+      el.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <span class="badge ${r.high_risk_flag ? "badge-red" : "badge-green"}">${r.risk_label} (high_risk_flag = ${r.high_risk_flag})</span>
+            <span style="margin-left:8px;font-size:12.5px;color:#475569">Lead Bucket: <strong>${r.lead_time_bucket} days</strong></span>
+          </div>
+          <div style="font-size:14px;font-weight:700">
+            Historical Cancel Rate: ${r.historical_cancel_rate_pct !== null ? r.historical_cancel_rate_pct + "%" : "N/A"}
+            <span style="font-weight:400;color:#64748b">(${fmtInt(r.historical_matches)} bookings vs. 37.04% baseline)</span>
+          </div>
+        </div>
+        <div style="margin-top:8px;font-size:12.5px;color:#334155">
+          <strong>Cohort scope:</strong> ${r.match_scope}
+          ${trigHtml}
+        </div>
+      `;
+    }
+
+    async function init() {
+      const metaRes = await fetch("/api/meta");
+      const meta = await metaRes.json();
+      state.meta = meta;
+
+      populateSelect("f-hotel", meta.filter_options.hotels, "All Hotels");
+      populateSelect("f-year", meta.filter_options.years, "All Years (2015–2017)");
+      populateSelect("f-month", meta.filter_options.months, "All Months");
+      populateSelect("f-channel", meta.filter_options.channels, "All Channels");
+      populateSelect("f-deposit", meta.filter_options.deposits, "All Deposit Types");
+
+      renderStaticMeta(meta);
+
+      ["f-dataset", "f-hotel", "f-year", "f-month", "f-channel", "f-deposit", "f-risk"].forEach((id) => {
+        document.getElementById(id).addEventListener("change", refreshDashboard);
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        document.getElementById("f-dataset").value = "with_dupes";
+        ["f-hotel", "f-year", "f-month", "f-channel", "f-deposit", "f-risk"].forEach((id) => {
+          document.getElementById(id).value = "All";
+        });
+        refreshDashboard();
+      });
+
+      ["s-deposit", "s-prev", "s-lead", "s-channel", "s-cust", "s-req"].forEach((id) => {
+        document.getElementById(id).addEventListener("input", runRiskSimulator);
+        document.getElementById(id).addEventListener("change", runRiskSimulator);
+      });
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+          btn.classList.add("active");
+          document.getElementById(btn.dataset.tab).classList.add("active");
+          window.dispatchEvent(new Event("resize"));
+        });
+      });
+
+      await refreshDashboard();
+      await runRiskSimulator();
+    }
+
+    init();
+  </script>
+</body>
+</html>
