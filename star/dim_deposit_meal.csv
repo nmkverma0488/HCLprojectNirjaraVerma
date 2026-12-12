@@ -1,0 +1,12 @@
+deposit_meal_key,deposit_type,meal
+1,No Deposit,BB
+2,No Deposit,FB
+3,No Deposit,HB
+4,No Deposit,SC
+5,Non Refund,BB
+6,Non Refund,FB
+7,Non Refund,HB
+8,Non Refund,SC
+9,Refundable,BB
+10,Refundable,HB
+11,Refundable,SC

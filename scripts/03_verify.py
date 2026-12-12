@@ -11,7 +11,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_PATH = ROOT / "data" / "clean_with_dupes.csv"
+DATA_PATH = ROOT / "data" / "clean" / "clean_with_dupes.csv"
 OUTPUTS_DIR = ROOT / "outputs"
 
 LEAD_BUCKET_ORDER = {

@@ -2,5 +2,10 @@ pandas==3.1.0
 numpy==2.5.2
 matplotlib==3.11.2
 seaborn==0.13.2
+openpyxl==3.1.5
+jupyter>=1.0.0
+plotly>=5.0.0
+# Optional: install oracledb when connecting Python directly to Oracle Database
+# oracledb>=2.0.0
 # Optional: install duckdb to run scripts/04_run_sql_verify.py against DuckDB instead of builtin sqlite3
 # duckdb>=1.0.0

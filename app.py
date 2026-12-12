@@ -40,8 +40,8 @@ class AnalyticsStore:
 
     def __init__(self) -> None:
         self.datasets = {
-            "with_dupes": pd.read_csv(DATA_DIR / "clean_with_dupes.csv"),
-            "no_dupes": pd.read_csv(DATA_DIR / "clean_no_dupes.csv"),
+            "with_dupes": pd.read_csv(DATA_DIR / "clean" / "clean_with_dupes.csv"),
+            "no_dupes": pd.read_csv(DATA_DIR / "clean" / "clean_no_dupes.csv"),
         }
         for df in self.datasets.values():
             df["lost_revenue"] = df["is_canceled"] * df["adr"] * df["total_nights"]

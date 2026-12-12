@@ -17,8 +17,8 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_WITH_DUPES = ROOT / "data" / "clean_with_dupes.csv"
-DATA_NO_DUPES = ROOT / "data" / "clean_no_dupes.csv"
+DATA_WITH_DUPES = ROOT / "data" / "clean" / "clean_with_dupes.csv"
+DATA_NO_DUPES = ROOT / "data" / "clean" / "clean_no_dupes.csv"
 OUTPUTS_DIR = ROOT / "outputs"
 
 LEAD_ORDER = ["0-7", "8-30", "31-90", "91-180", "181-365", "365+"]
@@ -229,6 +229,9 @@ def main() -> None:
     by_deposit = group_stats(df, "deposit_type").sort_values("cancel_rate_pct", ascending=False)
     by_cust = group_stats(df, "customer_type").sort_values("cancel_rate_pct", ascending=False)
     by_country = group_stats(df, "country").sort_values("total_bookings", ascending=False)
+    by_ms = group_stats(df, "market_segment").sort_values("total_bookings", ascending=False)
+    by_dc = group_stats(df, "distribution_channel").sort_values("total_bookings", ascending=False)
+    by_req = group_stats(df, "total_of_special_requests").sort_values("total_of_special_requests")
     by_room_chg = group_stats(df, "room_changed")
     by_family = group_stats(df, "is_family")
     by_repeat = group_stats(df, "is_repeated_guest")
@@ -242,6 +245,9 @@ def main() -> None:
     by_hotel.to_csv(OUTPUTS_DIR / "kpi_by_hotel.csv", index=False)
     by_deposit.to_csv(OUTPUTS_DIR / "kpi_by_deposit.csv", index=False)
     by_cust.to_csv(OUTPUTS_DIR / "kpi_by_customer_type.csv", index=False)
+    by_ms.to_csv(OUTPUTS_DIR / "kpi_by_market_segment.csv", index=False)
+    by_dc.to_csv(OUTPUTS_DIR / "kpi_by_distribution_channel.csv", index=False)
+    by_req.to_csv(OUTPUTS_DIR / "kpi_by_special_requests.csv", index=False)
     by_country.head(15).to_csv(OUTPUTS_DIR / "top_15_countries.csv", index=False)
 
     drivers = {

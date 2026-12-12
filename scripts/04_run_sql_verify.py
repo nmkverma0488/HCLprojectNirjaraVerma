@@ -14,7 +14,7 @@ import pandas as pd
 
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_PATH = ROOT / "data" / "clean_with_dupes.csv"
+DATA_PATH = ROOT / "data" / "clean" / "clean_with_dupes.csv"
 SQL_PATH = ROOT / "scripts" / "04_verify_sql.sql"
 OUTPUTS_DIR = ROOT / "outputs"
 

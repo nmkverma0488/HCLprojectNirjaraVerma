@@ -19,13 +19,18 @@ OUTPUTS_DIR = ROOT / "outputs"
 
 
 def resolve_input_csv() -> Path:
-    """Resolve input CSV path, supporting both hotel_bookings.csv and hotel_booking.csv."""
-    for name in ("hotel_bookings.csv", "hotel_booking.csv"):
-        candidate = ROOT / "data" / name
+    """Resolve input CSV path in data/raw/ or data/."""
+    for rel in (
+        Path("data/raw/hotel_bookings.csv"),
+        Path("data/raw/hotel_booking.csv"),
+        Path("data/hotel_bookings.csv"),
+        Path("data/hotel_booking.csv"),
+    ):
+        candidate = ROOT / rel
         if candidate.exists():
             return candidate
     raise FileNotFoundError(
-        "Neither data/hotel_bookings.csv nor data/hotel_booking.csv was found."
+        "Neither data/raw/hotel_bookings.csv nor data/raw/hotel_booking.csv was found."
     )
 
 
