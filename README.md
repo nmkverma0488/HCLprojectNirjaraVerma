@@ -117,6 +117,10 @@ Follow [docs/powerbi_guide.md](docs/powerbi_guide.md) in **Power BI Desktop (Win
 ---
 
 ## Power BI Dashboard Screenshots *(Placeholders)*
+github link:
+https://github.com/nmkverma0488/HCLprojectNirjaraVerma.git
+Author:
+Nirjara Verma
 Once you build the `.pbix` locally using [docs/powerbi_guide.md](docs/powerbi_guide.md), export page screenshots to `docs/screenshots/` and replace the placeholders below:
 - **Page 1 — Executive Overview & Arrival Seasonality**: `![Executive Overview](docs/screenshots/page1_executive_overview.png)` *(Placeholder — to be captured from Power BI Desktop)*
 - **Page 2 — Channel, Lead Time & Country Drill-Down**: `![Drivers & Drill-Down](docs/screenshots/page2_drivers_drilldown.png)` *(Placeholder — to be captured from Power BI Desktop)*
